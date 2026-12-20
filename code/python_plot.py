@@ -28,6 +28,7 @@ def parser():
     draw = cmd.add_parser("draw", help="按列画图")
     draw.add_argument("--template", help="标准模板名称或 JSON 文件")
     cmd.add_parser("templates", help="列出标准模板版式和文件")
+    cmd.add_parser("studio", help="生成离线模板库和坐标轴示例，仅使用模拟数据")
     redraw = cmd.add_parser("redraw", help="按某版的输入与样式重新画图")
     style = cmd.add_parser("style", help="从样图或已有模板保存个人样式")
     show = cmd.add_parser("styles", help="查看默认值和可选模板")
@@ -97,7 +98,7 @@ def save_style(a):
     return {"saved": str(path), "default": ps.catalog()[1], "name": a.name}
 
 
-def draw(a, opts):
+def draw(a, opts, *, out=None):
     saved = manifest(a.run) if a.command=="redraw" else None
     if not saved and a.template:
         if a.edits:
@@ -165,8 +166,9 @@ def draw(a, opts):
     name = a.name or (saved["name"] if saved else re.sub(r"[^\w-]", "_", src.stem)[:72])
     if not re.fullmatch(r"[\w-]{1,80}", name):
         raise ValueError("--name 请使用中文、字母、数字、下划线或连字符")
-    parent = OUTPUTS / name
-    out = parent / next_run_id(parent)
+    if out is None:
+        parent = OUTPUTS / name
+        out = parent / next_run_id(parent)
     out.mkdir(parents=True, exist_ok=False)
     notes = []
     if len(spec["y"])>1 and not spec.get("panels") and not spec.get("ylabel"):
@@ -194,8 +196,20 @@ def draw(a, opts):
             "points":sum(r["points"] for panel in stats for r in panel), "notes":notes}
 
 
+def _read_options(a):
+    return {k: getattr(a, k, None) for k in ("sheet", "header", "sep", "encoding")}
+
+
+def _draw_demo(argv, target):
+    a = parser().parse_args(argv)
+    return draw(a, _read_options(a), out=target)
+
+
 def main(argv=None):
     a = parser().parse_args(argv)
+    if a.command == "studio":
+        from research_plot.studio import build
+        return build(OUTPUTS / "studio", _draw_demo)
     if a.command=="templates":
         return [{"name":f.stem, "title":cfg.get("title", f.stem), **plot_editor.format_settings(cfg), "file":str(f)}
                 for f in sorted(plot_editor.TEMPLATES.glob("*.json")) for cfg in [plot_editor.config(f)]]
@@ -205,7 +219,7 @@ def main(argv=None):
         return {"default":default, "available":list(styles), "name":name, "style":style}
     if a.command=="style":
         return save_style(a)
-    opts = {k:getattr(a, k, None) for k in ("sheet","header","sep","encoding")}
+    opts = _read_options(a)
     if a.command=="inspect":
         return read_table(a.source, preview=True, **opts)
     return draw(a, opts)

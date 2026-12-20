@@ -104,6 +104,6 @@ def test_module_version_is_defined():
 
 
 def test_task_workflow_public_api_is_available():
-    assert research_plot.__version__ == "0.2.0"
+    assert research_plot.__version__ == "0.3.0"
     for name in ["FidelityMode", "TaskSpec", "load_task", "run_task"]:
         assert hasattr(research_plot, name)

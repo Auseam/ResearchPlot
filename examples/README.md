@@ -1,6 +1,12 @@
 # Example gallery · 示例图库
 
-[English guide](../README.md) · [中文指南](../README.zh-CN.md) · [Data generator / 数据生成器](gallery.py)
+[English guide](../README.md) · [中文指南](../README.zh-CN.md) · [Data generator / 数据生成器](../code/research_plot/demo_tables.py)
+
+[**Editable offline library · 下载离线编辑器**](https://github.com/Auseam/ResearchPlot/releases/download/v0.3.0/Plot-Studio-v0.3.0.zip) · [Python Plot skill · 绘图技能](../.agents/skills/python-plot/SKILL.md)
+
+Extract and open `index.html`, or build it with `python -m python_plot studio`. The eight table examples are editable. The additional axis demo uses a linear ramp and exponential growth. The spectrogram below is a separate Python recipe.
+
+解压打开 `index.html`，或用 `python -m python_plot studio` 本地生成。八套表格示例均可编辑，另附线性和指数函数的坐标轴演示。下方的时频图需通过 Python 脚本修改。
 
 Run from the repository root after installing Research Plot. Each of the eight table examples uses a synthetic CSV. The script checks the file against its formula before plotting. To try your own values, use the table CLI with a separate file.
 

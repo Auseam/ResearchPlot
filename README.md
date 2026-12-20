@@ -8,6 +8,21 @@ Turn a CSV, TSV or Excel table (`.xlsx` or `.xlsm`) into a figure you can revise
 
 *Two synthetic signals meet at 10 Hz after two seconds. [Run the recipe](examples/README.md#sweeps) to reproduce both waveforms and the time–frequency plot.*
 
+## Try Plot Studio offline
+
+[**Download the editable template library (ZIP)**](https://github.com/Auseam/ResearchPlot/releases/download/v0.3.0/Plot-Studio-v0.3.0.zip) · [Codex skill](.agents/skills/python-plot/SKILL.md)
+
+Extract the ZIP and open `index.html`. No Python, server or account is needed for the included demos. Pick a plot, double-click an axis label, tick or legend entry, then save an editable HTML copy. The axis demo pairs 1.5-unit ticks on the left with a log scale on the right. The library is bilingual. The editor controls are in Chinese.
+
+- **Save copy** (保存副本) keeps the selected data and edits. **Export template** (导出模板) writes JSON without the series names or values. Tick 导出模板时包含坐标设置 to reuse the axes too. The supplied `axes.json` includes them.
+- **Use a new table** with Python. The HTML edits its embedded data. For a multi-panel template, supply one Y column per panel in order. Omit `--kind` and `--axis` to keep the template’s settings.
+
+Once Python is set up, try this command from the directory containing the extracted `Plot-Studio` folder. It uses the two-panel example and restores both axes.
+
+~~~sh
+python -m python_plot draw Plot-Studio/data/axes.csv --template Plot-Studio/templates/axes.json --x Time --y Ramp Growth
+~~~
+
 ## Draw your first figure
 
 Use Python 3.10 or later. Run these commands in an activated virtual environment. If you already have a copy of the repository, start at the installation step in its root directory.
@@ -20,6 +35,21 @@ python examples/gallery.py single
 ~~~
 
 The last command plots two response curves with error bars from [26 synthetic points](examples/data/single.csv). It prints a new directory under `outputs/python_plot/gallery_single/`. Open `preview.png` to check the figure or `edit.html` to refine it locally. Use `figure.pdf` or `figure.svg` for layout.
+
+## Use Python Plot with Codex
+
+The repository ships a [`$python-plot` skill](.agents/skills/python-plot/SKILL.md) in [Codex’s repository skill directory](https://developers.openai.com/codex/skills/). After installation, start Codex in the checkout with access to the same Python environment. Try this request.
+
+> $python-plot Plot examples/data/six.csv with Time on X and A through F in six panels. Use lines, label the panels (a) to (f) and set only panel 2’s Y ticks every 0.5 from −1.5 to 1.5. Return the editable figure.
+
+The equivalent CLI works without Codex. The last command builds a fresh offline library and prints its index path. Personal styles and run records are kept separate from the portable folder.
+
+~~~sh
+python -m python_plot draw examples/data/six.csv --template six --x Time --y A B C D E F --kind line --axis 2.y -1.5 1.5 step=0.5 --name panels
+python -m python_plot studio
+~~~
+
+To save a named style in the current working directory, run `python -m python_plot style "Paper draft" --from-run "RUN_DIR"` with the printed run path. Apply `--style "Paper draft"` on another draw. Append `--default` to the style command only to change future draws. A JSON template also preserves the panel layout.
 
 ## Choose a layout
 

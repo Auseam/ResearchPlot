@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Plot Studio · 模板库</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:#172d31;background:#f5f7f7;--green:#086456;--rule:#dce5e4}
+body,h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #0b806f;outline-offset:3px;border-radius:6px}
+header{border-bottom:1px solid var(--rule);background:#fff}
+nav,main{width:min(1160px,92%);margin:auto}
+nav,nav strong,.caption,.files,.title,.demo,.actions{display:flex;align-items:center}
+nav{height:66px;justify-content:space-between}
+nav strong{gap:11px;font-size:20px;letter-spacing:-.5px}
+nav span{color:#4a676a;font-size:13px}
+nav svg{width:32px;height:32px}
+main{padding:32px 0 44px}
+.title{justify-content:space-between;gap:12px;margin:0 0 20px}
+h1{font-size:26px;letter-spacing:-.5px}
+h1 span,h2 span{font-size:15px;font-weight:400;color:#607579;margin-left:12px;letter-spacing:0}
+details{position:relative;color:var(--green)}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details div{position:absolute;right:0;top:32px;width:min(385px,90vw);padding:18px 20px;font-size:14px;line-height:1.7;color:#243e40;background:white;border:1px solid var(--rule);border-radius:12px;box-shadow:0 8px 24px #173c3814;z-index:1}
+details p+p{margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+article,.demo{border:1px solid var(--rule);border-radius:14px;background:white}
+.open{display:block;border-radius:13px 13px 0 0;transition:background .16s ease}
+.open:hover,.open:focus-visible{background:#ecf5f2}
+.thumb{height:clamp(134px,13.7vw,178px);padding:19px 16px 8px;background:white;border-radius:13px 13px 0 0}
+.thumb img{width:100%;height:100%;display:block;object-fit:contain}
+.caption{padding:12px 16px 14px;gap:9px}
+.caption b{font-size:16px}
+.caption small{display:block;color:#53696a;font-size:13px}
+.type{margin-left:auto;color:#53696a;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.arrow{font-size:21px;color:var(--green);transition:transform .16s}
+.open:hover .arrow{transform:translate(2px,-2px)}
+.files{border-top:1px solid #e8eded;padding:0 14px;color:var(--green);font-size:12px;font-weight:600}
+.files code{color:#516469;font-weight:400;margin-right:auto;font-size:13px}
+.files a,.actions a{padding:10px 8px}
+.files a:hover,.actions a:not(.primary):hover{text-decoration:underline}
+.demo{margin-top:22px;gap:26px;padding:19px 23px}
+.demo img{width:235px;height:91px;object-fit:contain}
+h2{font-size:19px}
+.demo p{margin-top:6px;color:#526b6c;font-size:14px}
+.actions{margin-left:auto;color:var(--green);gap:10px;white-space:nowrap;font-size:14px}
+.primary{display:inline-block;background:var(--green);color:white;padding:10px 16px!important;border-radius:8px;font-weight:600}
+.primary:hover{background:#064d42}
+@media(max-width:1070px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:184px}.demo img{display:none}}
+@media(max-width:750px){.demo{flex-wrap:wrap;gap:12px}.actions{margin:0}.title{align-items:flex-start}h1 span{display:block;margin:1px 0 0}nav span{font-size:12px}.grid{gap:12px}.caption{padding:10px}.type{display:none}.arrow{margin-left:auto}.thumb{height:146px}.files{padding:0 9px}}
+@media(max-width:505px){.grid{grid-template-columns:1fr}.type{display:inline}.thumb{height:190px}.caption{padding:10px 16px}.arrow{margin-left:0}.files{padding:0 13px}.demo{padding:17px}.actions{flex-wrap:wrap}h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Plot Studio">
+<strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#086456"/><path stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" d="M6 23C11 23 10 9 16 9S21 21 26 13"/><circle cx="16" cy="9" r="3" fill="#b5f3cc"/></svg>Plot Studio</strong>
+<span>模拟数据 · Synthetic data</span></nav></header>
+<main>
+<div class="title"><h1>模板库<span lang="en">Template library</span></h1>
+<details><summary>使用方法 · Help</summary><div>
+<p>点图进入编辑器。双击坐标刻度、轴标题或图例可修改。保存副本保留数据和修改，导出 JSON 只保存版式与样式，可选坐标设置。</p>
+<p lang="en">Select a plot to edit it offline. Double-click ticks, axis labels or legend entries. Saved HTML includes data. Export JSON to reuse formatting, optionally with axis settings.</p>
+<p lang="en">To use your own data, run <code>python -m python_plot draw</code> with a table and <code>--template</code> in Python.</p>
+</div></details></div>
+<section class="grid" aria-label="八种版式 · Eight layouts">
+<!-- plots -->
+</section>
+<section class="demo">
+<img alt="" src="previews/axes.png">
+<div><h2>坐标轴示例<span lang="en">Axis demo</span></h2><p>线性主刻度间隔 1.5　·　Log₁₀</p></div>
+<div class="actions"><a href="data/axes.csv" download>CSV</a><a href="templates/axes.json" download>JSON + axes</a><a class="primary" href="edit/axes.html">编辑示例 · Edit ↗</a></div>
+</section>
+</main>
+</body>
+</html>

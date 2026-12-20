@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Plot"
+  short_description: "Draw editable scientific figures from tables"
+  default_prompt: "Use $python-plot to plot my table and return an editable offline figure."

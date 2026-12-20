@@ -8,6 +8,21 @@
 
 *两条模拟扫频信号在第 2 秒交会于 10 Hz。[运行绘图脚本](examples/README.md#sweeps)，即可复现左侧波形与右侧时频图。*
 
+## 直接试用 Plot Studio
+
+[**下载离线可编辑模板库（ZIP）**](https://github.com/Auseam/ResearchPlot/releases/download/v0.3.0/Plot-Studio-v0.3.0.zip) · [Codex 绘图技能](.agents/skills/python-plot/SKILL.md)
+
+解压后打开 `index.html`，选一张图就能编辑，无需安装 Python、启动服务或登录。双击坐标标题、刻度或图例修改文字和范围，也能拖动位置。坐标轴示例左图每隔 1.5 标一次，右图使用对数轴。
+
+- **保存副本**会把模拟数据与修改保存在 HTML 里。**导出模板**会生成不带曲线名称和数值的 JSON。勾选“导出模板时包含坐标设置”即可一并保存范围与刻度。随附的 `axes.json` 就包含这两项设置。
+- **换成自己的数据**时需用 Python。离线 HTML 编辑当前图中内嵌的数据。多联图按子图顺序各选一列 Y。要沿用模板中的图型和坐标设置，请省略 `--kind` 和 `--axis`。
+
+安装好 Python 包后，在解压得到的 `Plot-Studio` 文件夹的上一级运行下方命令，即可用两列模拟数据复现双图及其坐标设置。
+
+~~~sh
+python -m python_plot draw Plot-Studio/data/axes.csv --template Plot-Studio/templates/axes.json --x Time --y Ramp Growth
+~~~
+
 ## 画第一张图
 
 需要 Python 3.10 或更高版本。建议先激活独立虚拟环境。已经下载仓库的用户，在仓库根目录从安装命令开始即可。
@@ -20,6 +35,21 @@ python examples/gallery.py single
 ~~~
 
 最后一条命令用 [26 个模拟点](examples/data/single.csv)画出两条带误差棒的响应曲线。终端会返回 `outputs/python_plot/gallery_single/` 下的新目录。打开 `preview.png` 检查效果，或用 `edit.html` 在本地微调。排版可选 `figure.pdf` 或 `figure.svg`。
+
+## 用一句话调用 Python Plot
+
+仓库已在 [Codex 项目技能目录](https://developers.openai.com/codex/skills/)中提供 [`$python-plot`](.agents/skills/python-plot/SKILL.md)。安装 Python 包后，从本仓库启动 Codex，确保它能使用同一个 Python 环境。可以直接这样说。
+
+> $python-plot 用 examples/data/six.csv 画六联图，Time 是横轴，A 到 F 各画一条线。子图用 (a) 到 (f) 编号，只把第二幅纵轴设为 −1.5 到 1.5，间隔 0.5。给我可编辑版。
+
+也可以直接执行第一条命令。第二条命令从公式重新生成离线模板库，并返回入口路径。模板库独立于个人样式，运行记录另存。
+
+~~~sh
+python -m python_plot draw examples/data/six.csv --template six --x Time --y A B C D E F --kind line --axis 2.y -1.5 1.5 step=0.5 --name panels
+python -m python_plot studio
+~~~
+
+把 `RUN_DIR` 换成刚才的输出目录，执行 `python -m python_plot style "Paper draft" --from-run "RUN_DIR"` 保存当前工作目录中的命名样式。下次绘图加 `--style "Paper draft"` 即可。希望改为今后的默认样式时才在保存命令加 `--default`。想连同排版一起复用时选 JSON 模板。
 
 ## 选一个接近目标的版式
 

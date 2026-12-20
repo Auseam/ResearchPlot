@@ -1,6 +1,8 @@
 """Named, append-only scientific figure styles. Physical units: frame mm, strokes/text pt."""
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 import json
 import math
 import re
@@ -28,6 +30,19 @@ def load(path):
     return Path(path).read_text(encoding="utf-8-sig")
 
 
+_bundled_only = ContextVar("bundled_only", default=False)
+
+
+@contextmanager
+def bundled_only():
+    """Keep synthetic demos independent of personal style files and defaults."""
+    token = _bundled_only.set(True)
+    try:
+        yield
+    finally:
+        _bundled_only.reset(token)
+
+
 def catalog():
     presets = json.loads(load(LIBRARY / "presets.json"))
     styles = {}
@@ -37,6 +52,8 @@ def catalog():
         merged.pop("base", None)
         styles[name] = merged
     default = "origin-4"
+    if _bundled_only.get():
+        return styles, default
     for f in sorted(USER_STYLES.glob("*.json")):
         record = json.loads(load(f))
         styles[record["name"]] = {**styles["paper"], **record["style"]}

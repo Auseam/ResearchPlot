@@ -31,7 +31,7 @@ packages = ["research_plot"]
 py-modules = ["sci_plot_framework", "python_plot"]
 
 [tool.setuptools.package-data]
-research_plot = ["assets/editor/*", "assets/templates/*.json", "assets/plot_styles/*.json"]
+research_plot = ["assets/editor/*", "assets/studio.html", "assets/templates/*.json", "assets/plot_styles/*.json"]
 
 [tool.setuptools.dynamic]
 version = {attr = "research_plot.__version__"}
