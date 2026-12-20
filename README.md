@@ -1,39 +1,84 @@
 # Research Plot
 
-从 CSV、TSV 或 Excel 表格生成科研图，导出 PDF、SVG 和 PNG。可在离线编辑器中调整坐标、图例与标签，也可用 Python 脚本复现多面板图、误差棒、插图和标注。
+**English** · [简体中文](README.zh-CN.md) · [Example gallery](examples/README.md) · [Python recipe](code/figure_recipes/sweeps.py)
 
-## 三分钟出图
+Turn a CSV, TSV or Excel table (`.xlsx` or `.xlsm`) into a figure you can revise. Pick columns, draw a first draft, then adjust the axes and labels in an offline editor. Every run gets its own folder with PDF, SVG, PNG and a record of the inputs and settings.
 
-在克隆后的仓库根目录使用 Python 3.10 或更高版本。建议使用独立虚拟环境。
+[![Two synthetic frequency sweeps cross at 10 Hz after two seconds. The two waveforms are on the left and a spectrogram of their sum is on the right.](examples/gallery/sweeps.png)](code/figure_recipes/sweeps.py)
+
+*Two synthetic signals meet at 10 Hz after two seconds. [Run the recipe](examples/README.md#sweeps) to reproduce both waveforms and the time–frequency plot.*
+
+## Draw your first figure
+
+Use Python 3.10 or later. Run these commands in an activated virtual environment. If you already have a copy of the repository, start at the installation step in its root directory.
 
 ~~~sh
-python -m pip install -e ".[dev]"
+git clone https://github.com/Auseam/ResearchPlot.git
+cd ResearchPlot
+python -m pip install -e .
+python examples/gallery.py single
+~~~
+
+The last command plots two response curves with error bars from [26 synthetic points](examples/data/single.csv). It prints a new directory under `outputs/python_plot/gallery_single/`. Open `preview.png` to check the figure or `edit.html` to refine it locally. Use `figure.pdf` or `figure.svg` for layout.
+
+## Choose a layout
+
+| [Error bars](examples/README.md#single) | [Grouped scatter](examples/README.md#scatter) |
+| --- | --- |
+| [![Two responses approaching a plateau with illustrative symmetric errors](examples/gallery/single.png)](examples/README.md#single) | [![Three generated groups distinguished by color and marker shape](examples/gallery/scatter.png)](examples/README.md#scatter) |
+| [Two shifted curves](examples/README.md#spectrum) | [Six synchronized panels](examples/README.md#six) |
+| [![A sum of five Gaussian peaks and a shifted copy](examples/gallery/spectrum.png)](examples/README.md#spectrum) | [![Oscillations shown at six different damping rates](examples/gallery/six.png)](examples/README.md#six) |
+
+[Explore all eight table templates and the custom recipe →](examples/README.md) Each entry includes the data or formula, a command, and a preview. All examples use synthetic data.
+
+## Plot a table of your own
+
+Try the following commands with the included [two-series CSV](examples/response.csv), then substitute your file and headers. Use `--sheet` to select an Excel worksheet or `--header 2` if the column names are on the second row.
+
+~~~sh
 python -m python_plot inspect examples/response.csv
 python -m python_plot draw examples/response.csv --x Time --y Control Variant --xlabel "Time (s)" --ylabel "Response (a.u.)" --name response
 ~~~
 
-命令会打印本次输出目录。每次绘图在 `outputs/python_plot/` 下新建版本，保留输入列、样式、点数和文件校验值。`figure.pdf` 和 `figure.svg` 适合排版，`preview.png` 可快速检查。示例只有两组虚构数据，连线用于展示趋势。插值不能增加实测点数。
+| Goal | Option or command |
+| --- | --- |
+| Put each series in a separate panel | `--template duo` for two Y columns |
+| Display points without connecting lines | `--kind scatter` |
+| Read one symmetric error column per series | `--yerr ControlErr VariantErr` when those columns exist |
+| Set an explicit horizontal scale | `--axis x 0 6 step=1` |
+| See all built-in layouts | Run `python -m python_plot templates` |
 
-## 调整样式
+The table tool preserves row order. Lines join successive observations and missing Y values break the line. For Chinese labels, install a suitable font such as Noto Sans CJK SC. Some command help, diagnostics and editor controls are currently in Chinese.
 
-- 用 `python -m python_plot templates` 列出八个模板。绘图时加 `--template duo` 可将两列排在两个面板。`--kind scatter` 只画点，`--yerr` 指定误差列。
-- 在本机打开输出目录里的 HTML 编辑器，完成调整后保存副本。再次绘图时加 `--edits 路径`。编辑器和导出的图形都可能包含原始标签与数据。
-- 默认字体使用 Matplotlib 自带的 DejaVu Sans。中文标签需要已安装的中文字体，例如在已安装 Noto Sans CJK SC 的系统上传入 `--set "font=Noto Sans CJK SC"`。
+## Edit and redraw
 
-## 可复现的 Python 工作流
+1. Open `edit.html` in a local browser. Double-click a label or tick to change text or scale. Save a copy as `edited.html`.
+2. Substitute the directory printed by the draw command for `RUN_DIR` and the saved file path for `edited.html`.
+
+~~~sh
+python -m python_plot redraw "RUN_DIR" --edits "edited.html"
+~~~
+
+The original run stays intact. `plot.json` records the selected columns, source checksum, style and output checksums. If the source changes, inspect it again and make a new drawing. The editor embeds data and the record can include absolute paths. Review the labels, metadata and contents of any files you share. Export a style template when you only want to share formatting.
+
+## Use Python for a custom figure
+
+The [sweep recipe](code/figure_recipes/sweeps.py) combines Matplotlib axes, a SciPy transform and the Research Plot export helpers. The [response recipe](code/figure_recipes/response.py) reads a table. Run these commands from the repository root.
 
 ~~~sh
 python -m research_plot doctor
-python -m research_plot check response
-python -m research_plot run response
+python -m research_plot check sweeps
+python -m research_plot run sweeps
 python -m research_plot status
+~~~
+
+The runner puts the files in a new directory under `outputs/sweeps/`. Only run trusted recipes, since they execute Python code. To start your own, run `python -m research_plot new --name Example --mode visual`.
+
+## Tests and license
+
+~~~sh
+python -m pip install -e ".[dev]"
 python -m pytest -q
 ~~~
 
-`requests/response.json` 指向合成表格与 [绘图脚本](code/figure_recipes/response.py)。命令会在 `outputs/response/` 下创建新版本，并记录输入与输出。`code/sci_plot_framework.py` 提供布局、色板、误差棒、比例尺等绘图函数。用 `python -m research_plot new --name Example --mode visual` 建立自己的脚本和任务。
-
-仅运行自己信任的任务与 Python 脚本。表格工具可独立安装，任务命令从含 `pyproject.toml` 和 `code/` 的项目根目录运行。默认忽略输出和个人样式，公开结果前还应检查路径、元数据和图中标签。
-
-## 许可
-
-原创部分可选择 [MIT](LICENSE-MIT) 或 [Apache-2.0](LICENSE-APACHE)。上游代码、资源和数据按各自的[第三方说明](THIRD_PARTY.md)使用。
+Original work is available under your choice of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). See [third-party notices](THIRD_PARTY.md) for dependencies.

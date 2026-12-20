@@ -23,3 +23,13 @@ plot_styles/user/
 *.ods
 *.xlsb
 *.parquet
+
+# Version only the synthetic CSVs shipped with the gallery.
+!examples/data/single.csv
+!examples/data/scatter.csv
+!examples/data/spectrum.csv
+!examples/data/duo.csv
+!examples/data/stack.csv
+!examples/data/trio.csv
+!examples/data/quad.csv
+!examples/data/six.csv

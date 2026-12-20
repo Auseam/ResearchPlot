@@ -1,0 +1,14 @@
+{
+  "name": "Crossing frequency sweeps",
+  "slug": "sweeps",
+  "mode": "visual",
+  "recipe": "code/figure_recipes/sweeps.py",
+  "formats": [
+    "png",
+    "pdf",
+    "svg"
+  ],
+  "notes": [
+    "Both chirps are generated analytically. See the recipe for the exact sampling and short-time Fourier transform settings."
+  ]
+}
