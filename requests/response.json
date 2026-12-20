@@ -1,0 +1,14 @@
+{
+  "name": "Synthetic response curves",
+  "slug": "response",
+  "mode": "data-faithful",
+  "recipe": "code/figure_recipes/response.py",
+  "data_files": [
+    "examples/response.csv"
+  ],
+  "formats": [
+    "pdf",
+    "svg",
+    "png"
+  ]
+}

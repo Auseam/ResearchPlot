@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auseam-research-plot"
+description = "Reusable matplotlib framework for publication-quality scientific figures and reference-image redraws."
+readme = "README.md"
+license = {text = "MIT OR Apache-2.0"}
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = [
+  "matplotlib>=3.9",
+  "networkx>=3.0",
+  "numpy>=2.0",
+  "pillow>=10.0",
+  "scipy>=1.13",
+  "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+research-plot = "research_plot.cli:main"
+python-plot = "python_plot:entrypoint"
+
+[tool.setuptools]
+package-dir = {"" = "code"}
+packages = ["research_plot"]
+py-modules = ["sci_plot_framework", "python_plot"]
+
+[tool.setuptools.package-data]
+research_plot = ["assets/editor/*", "assets/templates/*.json", "assets/plot_styles/*.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "research_plot.__version__"}
+
+[tool.pytest.ini_options]
+pythonpath = ["code", "."]
+testpaths = ["tests"]

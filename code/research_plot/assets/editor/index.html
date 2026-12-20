@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>科研绘图 · Plot Studio</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14645b"/><path d="M7 7V25H26M8 20L14 14L19 17L25 8" fill="none" stroke="white" stroke-width="1.65"/><circle cx="25" cy="8" r="2" fill="#b9f687"/></svg><strong>Plot Studio</strong></div>
+  <span class="doc" id="doc"></span>
+  <div class="tools">
+    <button id="undo" title="撤销  Ctrl+Z" aria-label="撤销"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h11a6 6 0 0 1 6 6v2"/></svg></button>
+    <button id="redo" title="重做  Ctrl+Y" aria-label="重做"><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M20 11H9a6 6 0 0 0-6 6v2"/></svg></button>
+  </div>
+  <button class="border" id="save" title="保存可再次打开编辑的 HTML 副本">保存副本</button>
+  <div class="menu">
+    <button class="primary" id="export" aria-expanded="false">导出 <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="choices" hidden>
+      <button id="svg">SVG <span>矢量图</span></button>
+      <button id="png">PNG <span>600 dpi</span></button>
+      <button id="json">样式模板 <span>JSON</span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="work">
+    <div class="bar"><span class="status" id="status" role="status">本地编辑</span>
+      <span class="dims" id="dims"></span>
+      <div class="tools scale"><button id="minus" aria-label="缩小">−</button><button id="fit" title="适应画布">适应</button><button id="plus" aria-label="放大">+</button></div>
+    </div>
+    <div id="workspace" tabindex="0" aria-label="科研图画布">
+      <div id="area"><div id="paper"><div id="drawing"></div><div id="focus" hidden></div><div id="vguide" hidden></div><div id="hguide" hidden></div></div></div>
+    </div>
+    <footer><label title="对齐图框中心和原始位置，按住 Alt 可临时关闭"><input type="checkbox" id="snap" checked>自动对齐</label>
+    <span id="position"></span><button id="load">载入模板</button><input hidden type="file" id="file" accept=".json"></footer>
+  </section>
+  <aside>
+    <div class="section row tabs">
+      <div role="group" aria-label="图形属性"><button id="textTab" aria-pressed="true">文字</button><button id="axesTab" aria-pressed="false">坐标轴</button><button id="styleTab" aria-pressed="false">样式</button></div>
+      <span id="preset"></span>
+    </div>
+      <div class="section" id="panelChooser">
+        <div class="row"><h2>子图</h2><select id="letters" aria-label="子图编号"><option value="paren">(a) (b)</option><option value="wide">（a）（b）</option><option value="upper">(A) (B)</option><option value="plain">a b</option><option value="off">隐藏编号</option></select></div>
+        <div id="panels" role="group" aria-label="选择子图"></div>
+      </div>
+    <div id="textPane">
+      <div class="section">
+        <div class="row"><h2>坐标轴</h2><button class="subtle" id="shareX" title="把当前横轴标题应用到所有子图，可撤销">统一横轴标题</button></div>
+        <div id="labels"></div>
+      </div>
+      <div class="section" id="legendSection">
+        <div class="row"><h2 id="legendTitle">图例</h2><span class="unit" id="legendCount"></span></div>
+        <div id="entries"></div>
+      </div>
+    </div>
+    <div id="axesPane" hidden>
+      <div class="section">
+        <div class="axis-switch" role="group" aria-label="切换坐标轴">
+          <button id="axisX" aria-pressed="true">横轴 X</button><button id="axisY" aria-pressed="false">纵轴 Y</button>
+        </div>
+        <label class="axis-field">类型<select id="axScale"><option value="linear">线性</option><option value="log">对数 · Log₁₀</option></select></label>
+        <div class="row range-head"><h2>显示范围</h2><button class="subtle" id="axFit" title="按该轴全部有效数据重新计算范围">适合数据</button></div>
+        <div class="limits"><label>起点<input type="number" step="any" id="axFrom"></label>
+        <button id="axReverse" aria-label="反转坐标轴" title="交换起点和终点">⇄</button>
+        <label>终点<input type="number" step="any" id="axTo"></label></div>
+      </div>
+      <div class="section">
+        <div class="row"><h2>主刻度</h2><label class="check"><input type="checkbox" id="axVisible">显示刻度</label></div>
+        <label class="axis-field">位置<select id="axMode"><option value="auto">自动</option><option value="step">固定间隔</option><option value="list">指定位置</option></select></label>
+        <label class="axis-field" id="stepRow"><span id="stepLabel">间隔</span><input type="number" step="any" id="axStep" placeholder="如 1.5"></label>
+        <label class="axis-field" id="listRow" hidden>数值<input id="axList" type="text" placeholder="0, 1.5, 4, 8"></label>
+        <div id="tickPreview" aria-live="polite"></div>
+        <details id="axMore"><summary>更多刻度设置</summary>
+          <label class="axis-field" id="anchorRow">基准位置<input id="axAnchor" type="number" step="any" title="主刻度从此位置向两侧按间隔排列"></label>
+          <label class="axis-field">小数位<input id="axDigits" type="number" min="0" max="10" placeholder="自动"></label>
+          <label class="axis-field" id="minorRow">次刻度数<input id="axMinor" type="number" min="0" max="9"></label>
+          <label class="check" id="logMinorRow"><input id="axLogMinor" type="checkbox">对数次刻度 2 至 9</label>
+          <label class="check"><input id="axGrid" type="checkbox">主网格线</label>
+        </details>
+      </div>
+      <div class="section axis-apply">
+        <p id="axNotice" role="status" hidden></p>
+        <div class="row"><button class="border" id="axRestore">恢复原轴</button><button class="primary" id="axApply">应用</button></div>
+        <button id="axAll" class="subtle">应用到所有横轴</button>
+      </div>
+      <div class="section" id="axisInclude"><label class="check" title="勾选后导出的 JSON 会固定各子图的轴范围、刻度和类型"><input id="saveViews" type="checkbox">导出模板时包含坐标设置</label></div>
+    </div>
+    <div id="stylePane" hidden>
+    <div class="section object">
+      <div class="row"><h2>选中对象</h2><button class="subtle" id="resetOne">复位</button></div>
+      <select id="target" aria-label="选中对象"></select>
+      <div class="pair" id="xy"></div>
+      <div id="specific"></div>
+    </div>
+    <div class="section">
+      <div class="row"><h2>全图字体</h2><span class="unit">pt</span></div>
+      <select id="font" aria-label="全图字体"><option>Arial</option><option>Times New Roman</option><option>Cambria</option><option>Calibri</option><option>Microsoft YaHei</option><option>SimSun</option></select>
+      <div id="typography"></div>
+    </div>
+    <div class="section">
+      <div class="row"><h2>线条与符号</h2><span class="unit">pt</span></div>
+      <div id="strokes"></div>
+    </div>
+    <div class="section" id="physical">
+      <div class="row"><h2>成图尺寸</h2><span id="actual" class="unit"></span></div>
+    </div>
+    </div>
+    <div class="section row bottom"><button class="subtle" id="reset" title="还原本图的文字、样式和位置，可撤销">全部还原</button><button class="border" id="template">导出模板</button></div>
+  </aside>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>/*AXES*/</script>
+<script>/*EDITOR*/</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "paper": {
+    "edge": 0.32, "edges": [], "lines": [], "dash": "solid",
+    "hgap": 0.28, "vgap": 0.26, "letters": "paren", "legendkey": "full",
+    "width": 88, "height": 68, "dpi": 600,
+    "font": "DejaVu Sans", "label": 10, "tick": 8.5, "legend": 8.5,
+    "line": 1.35, "marker": 4.4, "fill": "white", "error": 0.9, "cap": 2,
+    "frame": 1.05, "box": "full", "direction": "in", "ticks": "all",
+    "tickwidth": 0.95, "ticklength": 4, "minor": 2,
+    "xpad": 4, "ypad": 5, "tickpad": 3.5, "outer": 4.5,
+    "margin": 0.065, "grid": false, "loc": "auto", "legendgap": 0.45,
+    "colors": ["#215DA8", "#CC4B27", "#00816D", "#8052A5", "#B58005", "#354553"],
+    "markers": ["o", "s", "^", "D", "v", "P"],
+    "xscale": "linear", "yscale": "linear", "xlim": null, "ylim": null,
+    "xstep": null, "ystep": null
+  },
+  "origin-4": {
+    "width": 54, "height": 43.2, "label": 9, "tick": 8, "legend": 7,
+    "frame": 0.65, "tickwidth": 0.65, "ticklength": 2.1, "line": 0.54,
+    "marker": 3.2, "fill": "solid", "edge": 0.23, "cap": 1.6, "error": 0.52,
+    "xpad": 2.7, "ypad": 4.2, "tickpad": 2.2, "outer": 2, "legendgap": 0.31,
+    "colors": ["#A183B1", "#F0A1A8", "#619AC3", "#33B88D", "#EDC0A7", "#B2B791", "#1BB3AC"],
+    "edges": ["#6F507E", "#DE3041", "#36698F", "#227B5F", "#D77139", "#818657", "#18A09A"],
+    "markers": ["s", "o", "^", "v", "D", "<", ">"],
+    "hgap": 0.275, "vgap": 0.25, "legendkey": "symbol"
+  },
+  "origin-2": {
+    "base": "origin-4", "frame": 0.57, "tickwidth": 0.57, "ticklength": 2.27,
+    "label": 8.5, "tick": 7.65, "legend": 6.4, "line": 0.54, "marker": 2.85,
+    "xpad": 1.2, "ypad": 2.6, "tickpad": 1.9, "edge": 0.2, "letters": "plain",
+    "markers": ["s", "o", "^", "D", "h", "v", ">"], "hgap": 0.235, "vgap": 0.195
+  },
+  "origin-3": {
+    "base": "origin-2", "frame": 0.71, "tickwidth": 0.71,
+    "colors": ["#BAA4C6", "#F1ABB3", "#8DB6D3", "#6CD7B5", "#EFC6AF", "#C6C9AB"],
+    "edges": ["#6F507E", "#DE3041", "#36698F", "#227B5F", "#D77139", "#818657"],
+    "lines": ["#6F507E", "#DE3041", "#36698F", "#227B5F", "#D77139", "#818657"],
+    "markers": ["s", "o", "^", "D", "h", "p"], "xpad": 3.6, "ypad": 4.3
+  },
+  "origin-1": {
+    "base": "origin-4", "label": 9.1, "tick": 8, "legend": 6.8, "ticklength": 3.4,
+    "ticks": "primary", "frame": 0.57, "tickwidth": 0.57, "line": 0.5,
+    "letters": "plain", "colors": ["#000000", "#FF0000", "#1A6FDF", "#37AD6B", "#6F507E", "#D77139", "#818657"],
+    "edges": [], "legendkey": "full", "markers": ["o", "s", "^", "D"]
+  },
+  "talk": {
+    "width": 154, "height": 108, "dpi": 300,
+    "label": 17, "tick": 14, "legend": 13,
+    "line": 2.4, "marker": 7, "fill": "solid", "error": 1.5, "cap": 3,
+    "frame": 1.55, "tickwidth": 1.45, "ticklength": 6,
+    "xpad": 7, "ypad": 8, "tickpad": 6, "outer": 7
+  },
+  "open": {
+    "width": 100, "height": 71, "dpi": 450,
+    "box": "left-bottom", "ticks": "primary", "direction": "out", "minor": 0,
+    "frame": 0.95, "ticklength": 3.2, "tickwidth": 0.85, "tickpad": 3,
+    "line": 1.55, "marker": 4.6, "fill": "solid",
+    "colors": ["#006C70", "#BA4F30", "#614993", "#3374AF", "#A16E05", "#333333"]
+  }
+}
